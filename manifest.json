@@ -1,0 +1,10 @@
+{
+  "id": "pomodoro-focus",
+  "name": "Pomodoro Focus",
+  "version": "0.1.0",
+  "minAppVersion": "1.4.0",
+  "description": "Pomodoro timer in the status bar that logs focus sessions to your daily notes, with optional GitHub issue integration.",
+  "author": "wintermuted",
+  "authorUrl": "https://github.com/wintermuted",
+  "isDesktopOnly": false
+}

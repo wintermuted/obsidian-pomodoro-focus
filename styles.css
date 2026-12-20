@@ -1,0 +1,5 @@
+.pomodoro-status { cursor: pointer; font-variant-numeric: tabular-nums; }
+.pomodoro-status.is-focus { color: var(--color-red); }
+.pomodoro-status.is-break { color: var(--color-green); }
+.pomodoro-status.is-paused { opacity: 0.6; }
+.pomodoro-issue-suggestion small { display: block; color: var(--text-muted); }
