@@ -46,8 +46,10 @@ You can also add `wintermuted/obsidian-pomodoro-focus` in the [BRAT](https://git
 
 ## Development
 
+Use Node.js 20 to match CI.
+
 ```powershell
-npm install
+npm ci
 ```
 
 ```powershell
@@ -63,6 +65,10 @@ src/
   github.ts     GitHub REST client and issue picker
   chime.ts      End-of-session sound
 ```
+
+### GitHub Copilot app
+
+Review and accept [the repository configuration](.github/github-app.yml) when prompted. New Copilot sessions run **Install dependencies** automatically. Run **Watch plugin** from the app's repository scripts to rebuild `main.js` as you edit; preview the plugin in your Obsidian test vault, not in a browser.
 
 ## Release
 
