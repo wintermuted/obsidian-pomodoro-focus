@@ -13,6 +13,8 @@
     "format:check": "prettier --check .",
     "typecheck": "tsc -noEmit -skipLibCheck",
     "test": "node --test \"src/**/*.test.ts\"",
+    "lockfile:normalize": "node scripts/lockfile-registry.mjs",
+    "lockfile:check": "node scripts/lockfile-registry.mjs --check",
     "version": "node version-bump.mjs && git add manifest.json versions.json"
   },
   "keywords": [

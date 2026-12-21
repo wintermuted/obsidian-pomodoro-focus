@@ -2,8 +2,8 @@ import { defineConfig, globalIgnores } from "eslint/config";
 import obsidianmd from "eslint-plugin-obsidianmd";
 
 export default defineConfig([
-  // main.js is the bundle; the .mjs files are Node build scripts, not plugin source.
-  globalIgnores(["node_modules", "main.js", "esbuild.config.mjs", "version-bump.mjs"]),
+  // main.js is the bundle; the .mjs files and scripts/ are Node scripts, not plugin source.
+  globalIgnores(["node_modules", "main.js", "esbuild.config.mjs", "version-bump.mjs", "scripts/"]),
   ...obsidianmd.configs.recommended,
   {
     languageOptions: {
