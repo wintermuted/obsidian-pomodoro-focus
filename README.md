@@ -13,13 +13,13 @@ A Pomodoro timer for [Obsidian](https://obsidian.md). It lives in the status bar
 
 ### Commands
 
-| Command | What it does |
-|---|---|
-| Start / pause timer | Starts or pauses the current session |
-| Reset current session | Restarts the current session from its full length |
-| Skip to next session | Goes from focus to a break, or from a break to focus |
-| Focus on current note | Uses the active note as your focus task |
-| Clear focus task | Removes the current focus task |
+| Command                 | What it does                                                                   |
+| ----------------------- | ------------------------------------------------------------------------------ |
+| Start / pause timer     | Starts or pauses the current session                                           |
+| Reset current session   | Restarts the current session from its full length                              |
+| Skip to next session    | Goes from focus to a break, or from a break to focus                           |
+| Focus on current note   | Uses the active note as your focus task                                        |
+| Clear focus task        | Removes the current focus task                                                 |
 | Focus on a GitHub issue | Lets you pick an open issue from your configured repo (only when GitHub is on) |
 
 ### GitHub integration (opt-in)
@@ -46,7 +46,7 @@ You can also add `wintermuted/obsidian-pomodoro-focus` in the [BRAT](https://git
 
 ## Development
 
-Use Node.js 20 to match CI.
+Use Node.js 26, the line in `.nvmrc`, to match CI.
 
 ```powershell
 npm ci
@@ -61,10 +61,29 @@ npm run dev
 ```text
 src/
   main.ts       Plugin, timer state machine, daily-note logging
+  timer.ts      Break order and time display, with tests in timer.test.ts
   settings.ts   Settings model and settings tab
   github.ts     GitHub REST client and issue picker
   chime.ts      End-of-session sound
 ```
+
+### Checks
+
+| Script                 | What it runs                                                        |
+| ---------------------- | ------------------------------------------------------------------- |
+| `npm run lint`         | ESLint with Obsidian's `eslint-plugin-obsidianmd` recommended rules |
+| `npm run format:check` | Prettier; `npm run format` fixes formatting                         |
+| `npm run typecheck`    | TypeScript, without emitting                                        |
+| `npm test`             | Node's built-in test runner on `src/**/*.test.ts`                   |
+| `npm run build`        | Type check, then bundle `main.js` for release                       |
+
+The **CI** workflow runs all five on every pull request and on pushes to `main`, following the wintermuted [green builds standard](https://github.com/wintermuted/corpo/blob/main/docs/adr/0003-keep-pull-requests-and-default-branches-green.md). Its last job, `CI`, needs every other job and fails unless each one succeeded or was skipped, so it's the one check `main` requires. When you add a job to `ci.yml`, add it to `CI`'s `needs`, and don't add a workflow-level `paths` filter.
+
+Tests import Obsidian-free modules such as `timer.ts` with a `.ts` extension, because Node runs them directly; the `obsidian` package has no runtime code to load.
+
+### Node version
+
+The plugin follows the wintermuted [Node version policy](https://github.com/wintermuted/corpo/blob/main/docs/adr/0002-node-version-policy.md). `.nvmrc` holds the Active LTS line, `26`, and is the only pin: the workflows read it with `node-version-file: .nvmrc`, and `engines.node` starts at it (`>=26`). Each year, move to the new LTS line between late October and January 31 by changing `.nvmrc` and `engines.node` together.
 
 ### GitHub Copilot app
 
@@ -74,15 +93,15 @@ Review and accept [the repository configuration](.github/github-app.yml) when pr
 
 1. Bump the version. `npm version` updates `manifest.json` and `versions.json` too.
 
-    ```powershell
-    npm version patch
-    ```
+   ```powershell
+   npm version patch
+   ```
 
 2. Push the commit and the new tag.
 
-    ```powershell
-    git push --follow-tags
-    ```
+   ```powershell
+   git push --follow-tags
+   ```
 
 3. The **Release** workflow builds the plugin. It then publishes a GitHub release with `main.js`, `manifest.json` and `styles.css`.
 

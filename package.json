@@ -3,20 +3,36 @@
   "version": "0.1.0",
   "description": "Pomodoro timer for Obsidian with daily-note logging and optional GitHub issue integration.",
   "main": "main.js",
+  "type": "module",
   "private": true,
   "scripts": {
     "dev": "node esbuild.config.mjs",
-    "build": "tsc -noEmit -skipLibCheck && node esbuild.config.mjs production",
+    "build": "npm run typecheck && node esbuild.config.mjs production",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "typecheck": "tsc -noEmit -skipLibCheck",
+    "test": "node --test \"src/**/*.test.ts\"",
     "version": "node version-bump.mjs && git add manifest.json versions.json"
   },
-  "keywords": ["obsidian", "pomodoro", "productivity"],
+  "keywords": [
+    "obsidian",
+    "pomodoro",
+    "productivity"
+  ],
   "author": "wintermuted",
   "devDependencies": {
     "@types/node": "^20.11.0",
-    "builtin-modules": "^3.3.0",
     "esbuild": "^0.25.0",
+    "eslint": "^9.39.5",
+    "eslint-plugin-obsidianmd": "^0.6.0",
     "obsidian": "latest",
+    "prettier": "^3.10.3",
     "tslib": "^2.6.2",
-    "typescript": "^5.4.0"
+    "typescript": "^5.4.0",
+    "typescript-eslint": "^8.76.0"
+  },
+  "engines": {
+    "node": ">=26"
   }
 }

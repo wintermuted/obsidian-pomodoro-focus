@@ -65,7 +65,7 @@ export class IssueSuggestModal extends SuggestModal<GitHubIssue> {
     el.addClass("pomodoro-issue-suggestion");
     el.createDiv({ text: `#${issue.number} ${issue.title}` });
     const labels = issue.labels
-      .map((l) => (typeof l === "string" ? l : l.name ?? ""))
+      .map((l) => (typeof l === "string" ? l : (l.name ?? "")))
       .filter(Boolean)
       .join(", ");
     if (labels) el.createEl("small", { text: labels });

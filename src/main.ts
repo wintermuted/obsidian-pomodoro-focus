@@ -2,8 +2,7 @@ import { Notice, Plugin, TFile, moment, normalizePath } from "obsidian";
 import { playChime } from "./chime";
 import { GitHubClient, IssueSuggestModal, REPO_PATTERN } from "./github";
 import { DEFAULT_SETTINGS, PomodoroSettingTab, PomodoroSettings } from "./settings";
-
-type Mode = "focus" | "short" | "long";
+import { Mode, formatRemaining, nextBreakMode } from "./timer";
 
 interface FocusTask {
   label: string;
@@ -30,7 +29,10 @@ export default class PomodoroFocusPlugin extends Plugin {
   private completing = false;
 
   async onload(): Promise<void> {
-    const data = ((await this.loadData()) ?? {}) as { settings?: Partial<PomodoroSettings>; timer?: Partial<TimerState> };
+    const data = ((await this.loadData()) ?? {}) as {
+      settings?: Partial<PomodoroSettings>;
+      timer?: Partial<TimerState>;
+    };
     this.settings = { ...DEFAULT_SETTINGS, ...data.settings };
     this.timer = { ...DEFAULT_TIMER, ...data.timer };
 
@@ -96,7 +98,7 @@ export default class PomodoroFocusPlugin extends Plugin {
   }
 
   private nextBreakMode(): Mode {
-    return this.timer.completedFocus % this.settings.longBreakEvery === 0 ? "long" : "short";
+    return nextBreakMode(this.timer.completedFocus, this.settings.longBreakEvery);
   }
 
   async toggle(): Promise<void> {
@@ -231,8 +233,11 @@ export default class PomodoroFocusPlugin extends Plugin {
         new Notice(`No open issues in ${repo}.`);
         return;
       }
-      new IssueSuggestModal(this.app, issues, (issue) =>
-        void this.setTask({ label: issue.title, issue: { repo, number: issue.number, url: issue.html_url } }),
+      new IssueSuggestModal(
+        this.app,
+        issues,
+        (issue) =>
+          void this.setTask({ label: issue.title, issue: { repo, number: issue.number, url: issue.html_url } }),
       ).open();
     } catch (e) {
       new Notice((e as Error).message);
@@ -244,8 +249,7 @@ export default class PomodoroFocusPlugin extends Plugin {
   render(): void {
     if (!this.statusEl) return;
     const t = this.timer;
-    const total = Math.ceil(this.remainingMs() / 1000);
-    const time = `${String(Math.floor(total / 60)).padStart(2, "0")}:${String(total % 60).padStart(2, "0")}`;
+    const time = formatRemaining(this.remainingMs());
     const running = this.isRunning();
 
     this.statusEl.setText(`${MODE_ICON[t.mode]} ${time}${running ? "" : " ⏸"}`);
