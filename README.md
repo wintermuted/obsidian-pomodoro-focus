@@ -46,7 +46,7 @@ You can also add `wintermuted/obsidian-pomodoro-focus` in the [BRAT](https://git
 
 ## Development
 
-Use Node.js 20 to match CI.
+Use Node.js 26, the line in `.nvmrc`, to match CI.
 
 ```powershell
 npm ci
@@ -65,6 +65,10 @@ src/
   github.ts     GitHub REST client and issue picker
   chime.ts      End-of-session sound
 ```
+
+### Node version
+
+The plugin follows the wintermuted [Node version policy](https://github.com/wintermuted/corpo/blob/main/docs/adr/0002-node-version-policy.md). `.nvmrc` holds the Active LTS line, `26`, and is the only pin: the workflows read it with `node-version-file: .nvmrc`, and `engines.node` starts at it (`>=26`). Each year, move to the new LTS line between late October and January 31 by changing `.nvmrc` and `engines.node` together.
 
 ### GitHub Copilot app
 

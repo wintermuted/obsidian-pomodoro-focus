@@ -1,5 +1,5 @@
 instructions: |
-  Use Node.js 20 to match CI. Install the locked dependencies with npm ci.
+  Use Node.js 26, the line in .nvmrc, to match CI. Install the locked dependencies with npm ci.
   Edit the TypeScript sources in src/ and use a test vault for manual plugin checks.
   npm run dev watches for changes and bundles main.js; it does not start a web server.
   CI runs npm run build for type checking and production bundling.
