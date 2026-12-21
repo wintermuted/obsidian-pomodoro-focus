@@ -24,7 +24,7 @@
   ],
   "author": "wintermuted",
   "devDependencies": {
-    "@types/node": "^20.11.0",
+    "@types/node": "^24.19.5",
     "esbuild": "^0.25.0",
     "eslint": "^9.39.5",
     "eslint-plugin-obsidianmd": "^0.6.0",
@@ -36,5 +36,8 @@
   },
   "engines": {
     "node": ">=26"
+  },
+  "allowScripts": {
+    "esbuild": true
   }
 }
