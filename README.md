@@ -85,6 +85,10 @@ Tests import Obsidian-free modules such as `timer.ts` with a `.ts` extension, be
 
 The plugin follows the wintermuted [Node version policy](https://github.com/wintermuted/corpo/blob/main/docs/adr/0002-node-version-policy.md). `.nvmrc` holds the Active LTS line, `26`, and is the only pin: the workflows read it with `node-version-file: .nvmrc`, and `engines.node` starts at it (`>=26`). Each year, move to the new LTS line between late October and January 31 by changing `.nvmrc` and `engines.node` together.
 
+`@types/node` is the exception. Node 26 only runs the tooling: install, lint, tests and the build. The plugin itself runs inside Obsidian, so its types follow the Node line in Obsidian desktop's Electron. That's `^24` today: Obsidian 1.15 ships Electron 43, which runs Node 24.22. On mobile there's no Node at all. Types for Node 26 would let the plugin compile calls to APIs that Obsidian doesn't have, such as `node:ffi` or `crypto.randomUUIDv7()`. Move `@types/node` when an Obsidian desktop release moves Electron to a newer Node line, not with `.nvmrc`.
+
+`.npmrc` sets `strict-allow-scripts=true`, so `npm ci` fails if a dependency has an install script that isn't recorded in `allowScripts` in `package.json`. Only `esbuild` is approved. If a new dependency needs its script, run `npm install-scripts ls` to see it, then `npm install-scripts approve --no-allow-scripts-pin <name>`. If it doesn't need the script, run `npm install-scripts deny <name>` instead. After any dependency change, run `npm run lockfile:normalize` so the lockfile resolves from the public npm registry. CI runs `npm run lockfile:check`.
+
 ### GitHub Copilot app
 
 Review and accept [the repository configuration](.github/github-app.yml) when prompted. New Copilot sessions run **Install dependencies** automatically. Run **Watch plugin** from the app's repository scripts to rebuild `main.js` as you edit; preview the plugin in your Obsidian test vault, not in a browser.
