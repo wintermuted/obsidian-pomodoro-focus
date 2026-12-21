@@ -38,7 +38,10 @@ type NumericKey = {
 }[keyof PomodoroSettings];
 
 export class PomodoroSettingTab extends PluginSettingTab {
-  constructor(app: App, private plugin: PomodoroFocusPlugin) {
+  constructor(
+    app: App,
+    private plugin: PomodoroFocusPlugin,
+  ) {
     super(app, plugin);
   }
 
