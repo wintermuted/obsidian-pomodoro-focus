@@ -39,5 +39,13 @@
   },
   "allowScripts": {
     "esbuild": true
+  },
+  "//": [
+    "overrides: @microsoft/eslint-plugin-sdl 1.1.0 (via eslint-plugin-obsidianmd 0.6.0, both the latest releases) pins eslint-plugin-n 17.10.3, which depends on minimatch ^9.0.5. minimatch 9 is vulnerable (GHSA-g3hv-75wg-m249, GHSA-c859-jr93-m5j4). The key names ^9.0.5 so the override doesn't reach eslint's own minimatch 3, which npm would otherwise also override through eslint-plugin-n's eslint peer dependency. Remove this override when eslint-plugin-obsidianmd no longer brings in eslint-plugin-n 17.10.3."
+  ],
+  "overrides": {
+    "eslint-plugin-n": {
+      "minimatch@^9.0.5": "^11.0.8"
+    }
   }
 }
